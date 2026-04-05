@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAVVE — Music Streaming</title>
+
+  <!-- ═══════════════════════════════════════════════════
+       EXTERNAL FONTS  (Google Fonts API)
+       Technology: Google Fonts CDN
+  ════════════════════════════════════════════════════ -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ═══════════════════════════════════════════════════
+       APP STYLESHEET
+       Technology: CSS3
+  ════════════════════════════════════════════════════ -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     APP SHELL  —  CSS Grid layout root
+════════════════════════════════════════════════════════ -->
+<div class="app" id="app">
+
+  <!-- ── SIDEBAR ───────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">W<span>A</span>VVE</div>
+
+    <!-- Primary navigation -->
+    <nav class="nav-section">
+      <div class="nav-label">Discover</div>
+      <div class="nav-item active" onclick="navigate(this)"><span class="nav-icon">🏠</span> Home</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">🔍</span> Search</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">📈</span> Trending</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">🌐</span> Radio</div>
+    </nav>
+
+    <!-- Library navigation -->
+    <nav class="nav-section">
+      <div class="nav-label">Library</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">❤️</span> Liked Songs</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">📂</span> My Playlists</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">🎤</span> Following</div>
+      <div class="nav-item" onclick="navigate(this)"><span class="nav-icon">⬇️</span> Downloads</div>
+    </nav>
+
+    <!-- Saved playlists -->
+    <nav class="nav-section sidebar-playlists">
+      <div class="nav-label">Playlists</div>
+      <div class="playlist-thumb" onclick="playPlaylist('Late Night Drive')">
+        <div class="card-cover-gradient" style="--c1:#1a237e;--c2:#4a148c;width:36px;height:36px;border-radius:6px;font-size:18px;">🌙</div>
+        <div class="pl-info"><div class="pl-name">Late Night Drive</div><div class="pl-meta">24 songs • 1hr 42m</div></div>
+      </div>
+      <div class="playlist-thumb" onclick="playPlaylist('Morning Boost')">
+        <div class="card-cover-gradient" style="--c1:#e65100;--c2:#f9a825;width:36px;height:36px;border-radius:6px;font-size:18px;">☀️</div>
+        <div class="pl-info"><div class="pl-name">Morning Boost</div><div class="pl-meta">18 songs • 1hr 8m</div></div>
+      </div>
+      <div class="playlist-thumb" onclick="playPlaylist('Deep Focus')">
+        <div class="card-cover-gradient" style="--c1:#004d40;--c2:#006064;width:36px;height:36px;border-radius:6px;font-size:18px;">🧠</div>
+        <div class="pl-info"><div class="pl-name">Deep Focus</div><div class="pl-meta">31 songs • 2hr 15m</div></div>
+      </div>
+      <div class="playlist-thumb" onclick="playPlaylist('Workout Fire')">
+        <div class="card-cover-gradient" style="--c1:#b71c1c;--c2:#880e4f;width:36px;height:36px;border-radius:6px;font-size:18px;">🔥</div>
+        <div class="pl-info"><div class="pl-name">Workout Fire</div><div class="pl-meta">40 songs • 2hr 30m</div></div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── TOP BAR ────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="nav-arrows">
+      <div class="nav-arrow">&#8592;</div>
+      <div class="nav-arrow">&#8594;</div>
+    </div>
+
+    <!-- Live search input — handled by handleSearch() in app.js -->
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search songs, artists, albums…"
+        id="searchInput"
+        oninput="handleSearch()"
+      />
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn-upgrade" onclick="showToast('✨ Upgrade to WAVVE Pro!')">Go Pro</button>
+      <!-- Avatar triggers auth modal -->
+      <div class="avatar" onclick="openModal('login')">A</div>
+    </div>
+  </header>
+
+  <!-- ── MAIN SCROLL AREA ───────────────────────────────── -->
+  <main class="main" id="mainContent">
+
+    <!-- HERO BANNER -->
+    <section class="hero fade-up">
+      <!-- SVG wave decoration — inline SVG used for animated path graphics -->
+      <div class="hero-waves">
+        <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+          <path d="M0,100 C100,20 200,180 300,100 S450,20 500,100"  fill="none" stroke="rgba(0,229,255,0.8)" stroke-width="2"/>
+          <path d="M0,120 C80,40 180,200 280,120 S430,40 500,120"   fill="none" stroke="rgba(255,60,110,0.5)" stroke-width="1.5"/>
+          <path d="M0,80 C120,160 220,0 320,80 S470,160 500,80"     fill="none" stroke="rgba(170,255,0,0.4)"  stroke-width="1"/>
+        </svg>
+      </div>
+      <div>
+        <div class="hero-tag">🎵 Featured Mix</div>
+        <h1>Feel the <em>Rhythm</em> of Your Soul</h1>
+        <p>AI-curated playlists that adapt to your mood, time, and listening patterns in real time.</p>
+        <div class="hero-btns">
+          <button class="btn-play-hero" onclick="playTrack(0)">▶ Play Now</button>
+          <button class="btn-ghost"     onclick="showToast('📂 Playlist saved!')">Save Playlist</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><div class="val">50M+</div><div class="lbl">Tracks</div></div>
+        <div class="stat-pill"><div class="val">4K</div>  <div class="lbl">Artists</div></div>
+        <div class="stat-pill"><div class="val">HD</div>  <div class="lbl">Quality</div></div>
+      </div>
+    </section>
+
+    <!-- GENRE CHIPS -->
+    <section class="fade-up delay-1">
+      <div class="section-header">
+        <div class="section-title">Browse by Genre</div>
+      </div>
+      <div class="genre-chips" id="genreChips">
+        <div class="chip active" onclick="filterGenre(this,'All')">All</div>
+        <div class="chip" onclick="filterGenre(this,'Pop')">🎤 Pop</div>
+        <div class="chip" onclick="filterGenre(this,'Hip-Hop')">🎧 Hip-Hop</div>
+        <div class="chip" onclick="filterGenre(this,'Electronic')">⚡ Electronic</div>
+        <div class="chip" onclick="filterGenre(this,'R&B')">🎵 R&amp;B</div>
+        <div class="chip" onclick="filterGenre(this,'Jazz')">🎷 Jazz</div>
+        <div class="chip" onclick="filterGenre(this,'Rock')">🎸 Rock</div>
+        <div class="chip" onclick="filterGenre(this,'Classical')">🎻 Classical</div>
+        <div class="chip" onclick="filterGenre(this,'Lo-Fi')">☕ Lo-Fi</div>
+      </div>
+    </section>
+
+    <!-- FEATURED ALBUMS — populated by renderAlbums() in app.js -->
+    <section class="fade-up delay-2">
+      <div class="section-header">
+        <div class="section-title">Featured Albums</div>
+        <div class="see-all" onclick="showToast('📀 Browsing all albums…')">See All →</div>
+      </div>
+      <div class="cards-grid" id="albumsGrid"></div>
+    </section>
+
+    <!-- TRENDING TRACKS — populated by renderTrending() in app.js -->
+    <section class="fade-up delay-2">
+      <div class="section-header">
+        <div class="section-title">Trending Now</div>
+        <div class="ai-badge"><div class="ai-dot"></div>AI Curated</div>
+      </div>
+      <div class="trending-table" id="trendingTable"></div>
+    </section>
+
+    <!-- TOP ARTISTS — populated by renderArtists() in app.js -->
+    <section class="fade-up delay-3">
+      <div class="section-header">
+        <div class="section-title">Top Artists</div>
+        <div class="see-all" onclick="showToast('🎤 Browsing all artists…')">See All →</div>
+      </div>
+      <div class="artists-row" id="artistsRow"></div>
+    </section>
+
+    <!-- MOOD PLAYLISTS — populated by renderMoods() in app.js -->
+    <section class="fade-up delay-4">
+      <div class="section-header">
+        <div class="section-title">Play By Mood</div>
+        <div class="ai-badge"><div class="ai-dot"></div>AI Powered</div>
+      </div>
+      <div class="mood-grid" id="moodGrid"></div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ── MUSIC PLAYER BAR (sticky footer) ──────────────── -->
+  <footer class="player" id="playerBar">
+
+    <!-- Left: now-playing info -->
+    <div class="player-track">
+      <div class="player-thumb" id="playerThumb">🎵</div>
+      <div>
+        <div class="player-track-name"   id="playerName">Select a track</div>
+        <div class="player-track-artist" id="playerArtist">—</div>
+      </div>
+      <span class="player-like" id="playerLike" onclick="toggleLikePlayer()">♡</span>
+    </div>
+
+    <!-- Centre: controls + progress bar -->
+    <div class="player-center">
+      <div class="player-controls">
+        <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">⇄</button>
+        <button class="ctrl-btn"                 onclick="prevTrack()"     title="Previous">⏮</button>
+        <button class="play-btn" id="mainPlayBtn" onclick="togglePlay()">▶</button>
+        <button class="ctrl-btn"                 onclick="nextTrack()"     title="Next">⏭</button>
+        <button class="ctrl-btn" id="repeatBtn"  onclick="toggleRepeat()"  title="Repeat">↺</button>
+      </div>
+      <div class="progress-bar">
+        <span class="progress-time" id="currentTime">0:00</span>
+        <div  class="progress-track" onclick="seekTo(event)">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <span class="progress-time" id="totalTime">0:00</span>
+      </div>
+    </div>
+
+    <!-- Right: waveform + volume -->
+    <div class="player-right">
+      <div class="waveform" id="waveform">
+        <div class="wv-bar"></div>
+        <div class="wv-bar"></div>
+        <div class="wv-bar"></div>
+        <div class="wv-bar"></div>
+        <div class="wv-bar"></div>
+      </div>
+      <span class="vol-icon">🔊</span>
+      <div class="vol-slider"><div class="vol-fill" id="volFill"></div></div>
+      <button class="queue-btn" onclick="showToast('📋 Queue opened!')">☰</button>
+    </div>
+  </footer>
+
+</div><!-- /app -->
+
+<!-- ── NOTIFICATION TOAST ──────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── AUTH MODAL ─────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+
+    <!-- Login form -->
+    <div id="loginForm">
+      <div class="modal-title">Welcome Back 👋</div>
+      <div class="modal-sub">Sign in to your WAVVE account</div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email"    class="form-input" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••" />
+      </div>
+      <button class="btn-submit" onclick="handleAuth()">Sign In</button>
+      <div class="modal-switch">New to WAVVE? <span onclick="switchToSignup()">Create account</span></div>
+    </div>
+
+    <!-- Sign-up form (hidden by default) -->
+    <div id="signupForm" style="display:none">
+      <div class="modal-title">Join WAVVE 🎵</div>
+      <div class="modal-sub">Start your free 30-day Pro trial</div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text"     class="form-input" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email"    class="form-input" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="Min. 8 characters" />
+      </div>
+      <button class="btn-submit" onclick="handleAuth()">Create Account</button>
+      <div class="modal-switch">Already have an account? <span onclick="switchToLogin()">Sign in</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT  —  load order matters:
+       1. data.js   → static song/artist/mood data
+       2. player.js → playback engine
+       3. ui.js     → rendering & DOM helpers
+       4. app.js    → init + event wiring
+     Technology: Vanilla JavaScript (ES6+)
+════════════════════════════════════════════════════════ -->
+<script src="data.js"></script>
+<script src="player.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
